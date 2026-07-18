@@ -170,12 +170,12 @@ snarkjs / Groth16 · Hono · Avalanche (Fuji C-Chain) · Model Context Protocol 
 
 ### GitHub link
 ```
-https://github.com/nickthelegend/null-402-avax-monorepo
+https://github.com/praharika26/null-402-avax-monorepo
 ```
 
 ### Project links
 ```
-https://github.com/nickthelegend/null-402-avax-monorepo
+https://github.com/praharika26/null-402-avax-monorepo
 https://testnet.snowtrace.io/address/0x39a9C4EfabEBA954545Ecb4b16Ba1d92ec46cA1C
 https://testnet.snowtrace.io/address/0x0b44836dDc460f589ce4EB97f276e533A2bE6060
 ```

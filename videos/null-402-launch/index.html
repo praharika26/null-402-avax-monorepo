@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0A0C10;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-38zo" id="root" data-composition-id="main" data-start="0" data-duration="51.882" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-ecso" id="el-01-the-leak" class="scene" data-composition-id="01-the-leak" data-composition-src="compositions/frames/01-the-leak.html" data-start="0" data-duration="5.373" data-track-index="0"></div>
+      <audio data-hf-id="hf-f1oa" id="el-01-the-leak-voice" src="assets/voice/01.wav" data-start="0" data-duration="4.373" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-ak76" id="el-02-trail" class="scene" data-composition-id="02-trail" data-composition-src="compositions/frames/02-trail.html" data-start="4.373" data-duration="4.981" data-track-index="1"></div>
+      <audio data-hf-id="hf-75sz" id="el-02-trail-voice" src="assets/voice/02.wav" data-start="4.373" data-duration="4.181" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-id7c" id="el-03-intro" class="scene" data-composition-id="03-intro" data-composition-src="compositions/frames/03-intro.html" data-start="8.554" data-duration="7.72" data-track-index="0"></div>
+      <audio data-hf-id="hf-jxd1" id="el-03-intro-voice" src="assets/voice/03.wav" data-start="8.554" data-duration="6.72" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-1ip1" id="el-04-reveal-nothing" class="scene" data-composition-id="04-reveal-nothing" data-composition-src="compositions/frames/04-reveal-nothing.html" data-start="15.274000000000001" data-duration="5.408" data-track-index="1"></div>
+      <audio data-hf-id="hf-6fpb" id="el-04-reveal-nothing-voice" src="assets/voice/04.wav" data-start="15.274000000000001" data-duration="4.608" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-5el7" id="el-05-the-loop" class="scene" data-composition-id="05-the-loop" data-composition-src="compositions/frames/05-the-loop.html" data-start="19.882" data-duration="7.976" data-track-index="0"></div>
+      <audio data-hf-id="hf-2phk" id="el-05-the-loop-voice" src="assets/voice/05.wav" data-start="19.882" data-duration="6.976" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-pvmp" id="el-06-handshake" class="scene" data-composition-id="06-handshake" data-composition-src="compositions/frames/06-handshake.html" data-start="26.858" data-duration="7.451" data-track-index="1"></div>
+      <audio data-hf-id="hf-uzcc" id="el-06-handshake-voice" src="assets/voice/06.wav" data-start="26.858" data-duration="6.251" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-2fgm" id="el-07-groth16" class="scene" data-composition-id="07-groth16" data-composition-src="compositions/frames/07-groth16.html" data-start="33.109" data-duration="6.155" data-track-index="0"></div>
+      <audio data-hf-id="hf-jn9p" id="el-07-groth16-voice" src="assets/voice/07.wav" data-start="33.109" data-duration="5.355" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-a3ho" id="el-08-one-pool" class="scene" data-composition-id="08-one-pool" data-composition-src="compositions/frames/08-one-pool.html" data-start="38.464" data-duration="5.821" data-track-index="1"></div>
+      <audio data-hf-id="hf-6wnh" id="el-08-one-pool-voice" src="assets/voice/08.wav" data-start="38.464" data-duration="4.821" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-6iww" id="el-09-any-agent" class="scene" data-composition-id="09-any-agent" data-composition-src="compositions/frames/09-any-agent.html" data-start="43.285" data-duration="5.536" data-track-index="0"></div>
+      <audio data-hf-id="hf-gh3i" id="el-09-any-agent-voice" src="assets/voice/09.wav" data-start="43.285" data-duration="4.736" data-track-index="10" data-volume="1"></audio>
+
+      <div data-hf-id="hf-a4i1" id="el-10-cta" class="scene" data-composition-id="10-cta" data-composition-src="compositions/frames/10-cta.html" data-start="48.020999999999994" data-duration="3.861" data-track-index="1"></div>
+      <audio data-hf-id="hf-4vaz" id="el-10-cta-voice" src="assets/voice/10.wav" data-start="48.020999999999994" data-duration="3.861" data-track-index="10" data-volume="1"></audio>
+
+      <!-- BGM -->
+      <audio data-hf-id="hf-hpga" id="el-bgm" src="assets/bgm/track.loop.mp3" data-start="0" data-duration="51.882" data-track-index="11" data-volume="0.05"></audio>
+
+      <!-- captions -->
+      <div data-hf-id="hf-yqp5" id="el-captions" class="scene" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="51.882" data-track-index="2"></div>
+
+      <!-- SFX -->
+      <audio data-hf-id="hf-x878" id="el-sfx-0" src="assets/sfx/soft-tick-one-dry-mono-tick-as-each-of-t.mp3" data-start="0" data-duration="0.408" data-track-index="20" data-volume="0.2"></audio>
+      <audio data-hf-id="hf-mbhj" id="el-sfx-1" src="assets/sfx/strike-tick-a-dry-tick-on-each-of-the-th.mp3" data-start="15.274" data-duration="0.312" data-track-index="21" data-volume="0.2"></audio>
+      <audio data-hf-id="hf-4614" id="el-sfx-2" src="assets/sfx/key-click-low-dry-mono-key-clicks-under-.mp3" data-start="26.858" data-duration="1.46" data-track-index="22" data-volume="0.2"></audio>
+      <audio data-hf-id="hf-52de" id="el-sfx-3" src="assets/sfx/lock-click-one-soft-click-as-the-mark-lo.mp3" data-start="48.021" data-duration="0.264" data-track-index="23" data-volume="0.2"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // ── frame transitions (injected by transitions.mjs) ──
+      (function () { var tl = window.__timelines["main"];
+        tl.to("#el-01-the-leak", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 4.373);
+        tl.fromTo("#el-02-trail", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 4.373);
+        tl.to("#el-02-trail", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 8.554);
+        tl.fromTo("#el-03-intro", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 8.554);
+        tl.to("#el-03-intro", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 15.274);
+        tl.fromTo("#el-04-reveal-nothing", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 15.274);
+        tl.to("#el-04-reveal-nothing", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 19.882);
+        tl.fromTo("#el-05-the-loop", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 19.882);
+        tl.to("#el-05-the-loop", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 26.858);
+        tl.fromTo("#el-06-handshake", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 26.858);
+        tl.to("#el-06-handshake", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 33.109);
+        tl.fromTo("#el-07-groth16", { filter: "blur(10px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, 33.109);
+        tl.to("#el-07-groth16", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 38.464);
+        tl.fromTo("#el-08-one-pool", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 38.464);
+        tl.to("#el-08-one-pool", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 43.285);
+        tl.fromTo("#el-09-any-agent", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 43.285);
+        tl.to("#el-09-any-agent", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 48.021);
+        tl.fromTo("#el-10-cta", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 48.021);
+        tl.to({}, { duration: 51.882 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+      })();
+      // ── frame transitions (injected by transitions.mjs) ──
+      (function () { var tl = window.__timelines["main"];
+        tl.to("#el-01-the-leak", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 4.373);
+        tl.fromTo("#el-02-trail", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 4.373);
+        tl.to("#el-02-trail", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 8.554);
+        tl.fromTo("#el-03-intro", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 8.554);
+        tl.to("#el-03-intro", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 15.274);
+        tl.fromTo("#el-04-reveal-nothing", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 15.274);
+        tl.to("#el-04-reveal-nothing", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 19.882);
+        tl.fromTo("#el-05-the-loop", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 19.882);
+        tl.to("#el-05-the-loop", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 26.858);
+        tl.fromTo("#el-06-handshake", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 26.858);
+        tl.to("#el-06-handshake", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 33.109);
+        tl.fromTo("#el-07-groth16", { filter: "blur(10px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, 33.109);
+        tl.to("#el-07-groth16", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 38.464);
+        tl.fromTo("#el-08-one-pool", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 38.464);
+        tl.to("#el-08-one-pool", { x: -1920, duration: 0.5, ease: "power3.inOut" }, 43.285);
+        tl.fromTo("#el-09-any-agent", { x: 1920, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 43.285);
+        tl.to("#el-09-any-agent", { scale: 2.5, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power3.in" }, 48.021);
+        tl.fromTo("#el-10-cta", { scale: 0.5, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 48.021);
+        tl.to({}, { duration: 51.882 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+      })();
+    </script>
+  </body>
+</html>

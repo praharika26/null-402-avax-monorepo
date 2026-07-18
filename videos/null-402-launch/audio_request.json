@@ -1,0 +1,53 @@
+{
+  "provider": "auto",
+  "speed": 1,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Every on-chain payment is public — who paid, how much, what for."
+    },
+    {
+      "id": "02",
+      "text": "For an agent paying per call, that's a trail of every move it makes."
+    },
+    {
+      "id": "03",
+      "text": "Introducing null-402 — x402, where the payment is a zero-knowledge proof."
+    },
+    {
+      "id": "04",
+      "text": "No wallet. No amount. No endpoint — just a proof that says valid."
+    },
+    {
+      "id": "05",
+      "text": "Deposit once into a shielded pool. Prove you own a note — locally. Verify on Avalanche. Settle privately."
+    },
+    {
+      "id": "06",
+      "text": "A request gets four-oh-two. Your agent replies with a proof in one header. Two hundred. Paid."
+    },
+    {
+      "id": "07",
+      "text": "The proof is real Groth16 — verified by the pairing on Avalanche itself."
+    },
+    {
+      "id": "08",
+      "text": "Every payment shares one pool — so a spend can't be traced back to a deposit."
+    },
+    {
+      "id": "09",
+      "text": "Drop it into Claude, or any agent. Create a wallet. Deposit. Pay."
+    },
+    {
+      "id": "10",
+      "text": "null-402. Pay per call. Reveal nothing."
+    }
+  ],
+  "bgm": {
+    "mode": "retrieve",
+    "query": "minimal electronic, premium fintech — confident, restrained, low-hype; a quiet pulse, no drops",
+    "blob": "x402, but the payment is a zero-knowledge proof — pay per call, reveal nothing.",
+    "arc": "Hook → Problem → Reveal → Mechanism → Proof → CTA"
+  },
+  "voice": "bm_george"
+}

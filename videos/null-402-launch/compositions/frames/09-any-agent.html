@@ -1,0 +1,238 @@
+<template
+  data-start="0" data-duration="4.736" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: graph-paper grid + hairlines (off-white, neutral) ── */
+    .aa-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .aa-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .aa-hairline.top{ top:58px; }
+    .aa-hairline.bottom{ bottom:58px; }
+
+    /* mono chrome corners */
+    .aa-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .aa-meta.tl{ top:80px; left:80px; }
+    .aa-meta.tr{ top:80px; right:80px; }
+
+    /* ── Scene 1: label "MCP · any agent" + client row, upper-center (rule-of-thirds ≈ y360) ── */
+    .aa-label-wrap{
+      position:absolute;
+      top:312px;                 /* upper third */
+      left:50%;
+      width:1400px;
+      margin-left:-700px;
+      text-align:center;
+      z-index:4;
+    }
+    .aa-label{
+      display:inline-flex;
+      align-items:baseline;
+      justify-content:center;
+      white-space:nowrap;
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:500;
+      font-size:58px;
+      line-height:1.0;
+      letter-spacing:0.02em;
+      color:#E8ECF1;
+    }
+    .aa-label .lw{
+      display:inline-block;
+      white-space:pre;
+      will-change:transform, filter, opacity;
+    }
+    .aa-label .dot{ opacity:0.55; }
+
+    .aa-client{
+      margin-top:34px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:0;
+      white-space:nowrap;
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:24px;
+      letter-spacing:0.16em;
+      color:#E8ECF1;
+      opacity:0.66;
+    }
+    .aa-client .cw{
+      display:inline-block;
+      white-space:pre;
+      will-change:transform, opacity;
+    }
+    .aa-client .csep{ opacity:0.5; }
+
+    /* ── Scene 2: three tool pills self-assemble into a row (center-outward) ── */
+    .aa-pillrow{
+      position:absolute;
+      top:560px;
+      left:50%;
+      width:1500px;
+      height:200px;
+      margin-left:-750px;
+      z-index:5;
+    }
+    .aa-pill{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:120px;
+      padding:0 56px;
+      box-sizing:border-box;
+      background:transparent;
+      border:1.5px solid #E8ECF1;
+      border-radius:0;                /* sharp corners */
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:46px;
+      letter-spacing:0.02em;
+      color:#E8ECF1;
+      white-space:nowrap;
+      will-change:transform, opacity;
+    }
+    .aa-pill .glyph{ opacity:0.5; margin-right:18px; }
+  </style>
+
+  <div id="root" data-composition-id="09-any-agent" data-width="1920" data-height="1080">
+    <div class="aa-grid"></div>
+    <div class="aa-hairline top"></div>
+    <div class="aa-hairline bottom"></div>
+
+    <div class="aa-meta tl clip" data-start="0" data-duration="4.736" data-track-index="1">NULL-402 / 09</div>
+    <div class="aa-meta tr clip" data-start="0" data-duration="4.736" data-track-index="2">MCP · ANY AGENT</div>
+
+    <!-- Scene 1: label + client row, per-word staggered reveal -->
+    <div class="aa-label-wrap">
+      <div class="aa-label">
+        <span class="lw clip" data-start="0" data-duration="4.736" data-track-index="3">MCP</span><span class="lw dot clip" data-start="0" data-duration="4.736" data-track-index="4"> · </span><span class="lw clip" data-start="0" data-duration="4.736" data-track-index="5">any</span><span class="lw clip" data-start="0" data-duration="4.736" data-track-index="6"> agent</span>
+      </div>
+      <div class="aa-client">
+        <span class="cw clip" data-start="0.55" data-duration="4.186" data-track-index="7">Claude</span><span class="cw csep clip" data-start="0.55" data-duration="4.186" data-track-index="8"> · </span><span class="cw clip" data-start="0.55" data-duration="4.186" data-track-index="9">◇</span><span class="cw csep clip" data-start="0.55" data-duration="4.186" data-track-index="10"> · </span><span class="cw clip" data-start="0.55" data-duration="4.186" data-track-index="11">▢</span>
+      </div>
+    </div>
+
+    <!-- Scene 2: three pills assemble center-outward, each on its VO cue -->
+    <div class="aa-pillrow">
+      <div class="aa-pill clip" id="pill-1" data-target-x="-470" data-start="1.45" data-duration="3.286" data-track-index="12"><span class="glyph">+</span>create_wallet</div>
+      <div class="aa-pill clip" id="pill-2" data-target-x="0"    data-start="2.45" data-duration="2.286" data-track-index="13"><span class="glyph">↓</span>deposit</div>
+      <div class="aa-pill clip" id="pill-3" data-target-x="430"  data-start="3.30" data-duration="1.436" data-track-index="14"><span class="glyph">→</span>pay</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 4.736;
+
+      // mono corner chrome quietly establishes with the system
+      tl.fromTo("#root .aa-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.45, ease: "power2.out" },
+        0.04);
+
+      // ── Scene 1 (0.0–~1.3s): label + client row reveal, per-word staggered ──
+      // dynamic-content-sequencing: distinct content blocks (label then client row),
+      // each block's words enter on a power3 settle — no overshoot. Hero (the label)
+      // is visible by t≤0.5s (first word lands ~0.15s).
+      var labelWords = gsap.utils.toArray("#root .aa-label .lw");
+      tl.fromTo(labelWords,
+        { yPercent: 45, filter: "blur(9px)", opacity: 0 },
+        { yPercent: 0, filter: "blur(0px)", opacity: 1,
+          duration: 0.5, ease: "power3.out", stagger: 0.1 },
+        0.1);
+
+      // client row follows as its own block (~0.55s in)
+      var clientWords = gsap.utils.toArray("#root .aa-client .cw");
+      tl.fromTo(clientWords,
+        { yPercent: 50, opacity: 0 },
+        { yPercent: 0, opacity: 1,
+          duration: 0.42, ease: "power3.out", stagger: 0.07 },
+        0.6);
+
+      // ── Scene 2 (~1.45–~3.7s): three pills assemble into a row (center-outward) ──
+      // center-outward-expansion: each pill starts clustered at the row center and
+      // settles outward into its target slot; xPercent bakes the -50% self-centering,
+      // x animates to the target. Each pops on its VO cue (create_wallet / deposit / pay).
+      // power3.out — fling-then-settle, NO bounce/overshoot.
+      var pills = gsap.utils.toArray("#root .aa-pill");
+      pills.forEach(function(el){
+        var targetX = Number(el.dataset.targetX);
+        var startAt = Number(el.dataset.start);
+        tl.fromTo(el,
+          { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.62, opacity: 0 },
+          { x: targetX, scale: 1, opacity: 1,
+            duration: 0.6, ease: "power3.out" },
+          startAt);
+      });
+
+      // ── Scene 3 (~3.9–4.736s): the set holds; a small, low settle — no exit. ──
+      // sine-wave-loop at the LOW end across the held set; sin(0)=0 → no jump from
+      // the settled state; amplitude /√3 for the concurrent group; fades to rest in
+      // the tail so the frame ends still. Drives translateY on the row wrapper only,
+      // leaving each pill's own transform (its slot x) untouched.
+      var row = document.querySelector("#root .aa-pillrow");
+      var settleStart = 3.95;
+      var settleDur = DUR - settleStart;   // fills to end, no exit tween
+      var phase = { p: 0 };
+      var CYCLES = 1.0;
+      var FADE_FRAC = 0.4;
+      tl.to(phase, {
+        p: Math.PI * 2 * CYCLES,
+        duration: settleDur,
+        ease: "none",
+        onUpdate: function(){
+          var t = phase.p / (Math.PI * 2 * CYCLES);            // 0→1
+          var env = t < 1 - FADE_FRAC ? 1 : (1 - t) / FADE_FRAC;
+          var y = Math.sin(phase.p) * (2.6 / Math.sqrt(3)) * env;
+          row.style.transform = "translateY(" + y + "px)";
+        }
+      }, settleStart);
+
+      window.__timelines["09-any-agent"] = tl;
+    })();
+  </script>
+</template>

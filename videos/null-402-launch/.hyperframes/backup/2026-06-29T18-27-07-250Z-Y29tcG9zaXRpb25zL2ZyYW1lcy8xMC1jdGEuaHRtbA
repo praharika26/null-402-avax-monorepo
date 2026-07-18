@@ -1,0 +1,254 @@
+<template data-start="0" data-duration="3.861" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: neutral off-white grid + hairlines ── */
+    .cta-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .cta-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .cta-hairline.top{ top:58px; }
+    .cta-hairline.bottom{ bottom:58px; }
+
+    /* mono corner chrome */
+    .cta-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .cta-meta.tl{ top:80px; left:80px; }
+    .cta-meta.tr{ top:80px; right:80px; }
+
+    /* ── the centered lockup ── */
+    .cta-lockup{
+      position:absolute;
+      top:312px;                 /* mark + wordmark sit ~312 → ~560 */
+      left:0;
+      right:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      z-index:4;
+    }
+
+    /* the drawn slash mark — the assembling "parts" of the wordmark */
+    .cta-mark{
+      width:150px;
+      height:150px;
+      margin-bottom:14px;
+      overflow:visible;
+    }
+    .cta-mark path{
+      fill:none;
+      stroke:#E8ECF1;
+      stroke-width:13;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    /* the hero wordmark */
+    .cta-wordmark{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:500;
+      font-size:184px;
+      line-height:0.9;
+      letter-spacing:-0.02em;
+      color:#E8ECF1;
+      transform-origin:50% 50%;
+      will-change:transform, opacity;
+    }
+
+    /* ── tagline, two beat lines ── */
+    .cta-tagline{
+      position:absolute;
+      top:664px;                 /* tagline 664 → ~806, clears the wordmark + the URL */
+      left:0;
+      right:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      z-index:4;
+    }
+    .cta-line{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:68px;
+      line-height:1.0;
+      letter-spacing:-0.005em;
+      color:#E8ECF1;
+      will-change:transform, opacity, filter;
+    }
+    /* the ONE green hit */
+    .cta-line.green{
+      color:#54F0A6;
+    }
+
+    /* ── repo URL (mono), settles low ── */
+    .cta-url{
+      position:absolute;
+      top:830px;                 /* URL ~830 → ~868, above the 896 keep-out */
+      left:0;
+      right:0;
+      text-align:center;
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:34px;
+      letter-spacing:0.05em;
+      color:#E8ECF1;
+      opacity:0.78;
+      z-index:4;
+      will-change:transform, opacity;
+    }
+    .cta-url .slash{ opacity:0.5; }
+  </style>
+
+  <div id="root" data-composition-id="10-cta" data-width="1920" data-height="1080">
+    <div class="cta-grid"></div>
+    <div class="cta-hairline top"></div>
+    <div class="cta-hairline bottom"></div>
+
+    <div class="cta-meta tl clip" data-start="0" data-duration="3.861" data-track-index="1">NULL-402 / 10</div>
+    <div class="cta-meta tr clip" data-start="0" data-duration="3.861" data-track-index="2">PRIVATE · PAY-PER-CALL</div>
+
+    <!-- the lockup: drawn mark + hero wordmark -->
+    <div class="cta-lockup clip" data-start="0" data-duration="3.861" data-track-index="3">
+      <svg class="cta-mark" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+        <!-- a bracket-slash motif assembling from three strokes -->
+        <path id="mk1" d="M 96 22 L 54 128" />
+        <path id="mk2" d="M 30 46 L 30 104" />
+        <path id="mk3" d="M 120 46 L 120 104" />
+      </svg>
+      <div class="cta-wordmark" id="wordmark">null-402</div>
+    </div>
+
+    <!-- tagline beats -->
+    <div class="cta-tagline">
+      <div class="cta-line clip" id="line1" data-start="0" data-duration="3.861" data-track-index="4">Pay per call.</div>
+      <div class="cta-line green clip" id="line2" data-start="0" data-duration="3.861" data-track-index="5">Reveal nothing.</div>
+    </div>
+
+    <!-- repo URL -->
+    <div class="cta-url clip" id="url" data-start="0" data-duration="3.861" data-track-index="6">github.com<span class="slash">github.com&lt;span data-hf-id="hf-xpsd" class="slash" data-hf-text-key="child:1:span"&gt;/&lt;/span&gt;shinothelegend/null-</span>shinothelegend</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 3.861;
+
+      // corner chrome quietly establishes
+      tl.fromTo("#root .cta-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.45, ease: "power2.out" },
+        0.10);
+
+      // ════ Scene 1 (0.0–~1.3s): mark assembles + wordmark springs in ════
+      // svg-path-draw: the three mark strokes draw on, staggered ~70% so the
+      // eye reads continuous motion. power2.out (pens don't bounce).
+      var marks = document.querySelectorAll(".cta-mark path");
+      marks.forEach(function(p){
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+      });
+      tl.to("#mk1", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.to("#mk2", { strokeDashoffset: 0, duration: 0.42, ease: "power2.out" }, 0.30);
+      tl.to("#mk3", { strokeDashoffset: 0, duration: 0.42, ease: "power2.out" }, 0.48);
+
+      // spring-pop-entrance: the hero wordmark grows into place on power3.out,
+      // NO overshoot. fromTo so it's correct at t=0 under seek; visible by ≤0.5s.
+      tl.fromTo("#wordmark",
+        { scale: 0.0, opacity: 0, y: 18 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.62, ease: "power3.out" },
+        0.18);
+      // ~0.6s hold while the mark finishes — no further wordmark motion until tagline.
+
+      // ════ Scene 2 (~1.3–~2.7s): tagline snaps in beat by beat ════
+      // kinetic-beat-slam: distinct entrance per line, short attacks, on a grid.
+      var BEATS = [1.35, 2.05];   // "Pay per call." then "Reveal nothing."
+
+      // line 1 — slam + blur (power4.out hard slam)
+      tl.fromTo("#line1",
+        { scale: 1.32, filter: "blur(14px)", opacity: 0 },
+        { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.46, ease: "power4.out" },
+        BEATS[0]);
+
+      // line 2 — rise + whip (expo.out hardest snap), carries the green hit
+      tl.fromTo("#line2",
+        { y: 64, filter: "blur(10px)", opacity: 0 },
+        { y: 0, filter: "blur(0px)", opacity: 1, duration: 0.5, ease: "expo.out" },
+        BEATS[1]);
+
+      // asr-keyword-glow: "Reveal nothing." glows green as it's "spoken" —
+      // attack→sustain→rest envelope on a green text glow. Single linear
+      // driver, ease:"none", deterministic; settles to a held rest glow.
+      var line2 = document.querySelector("#line2");
+      var GLOW_START = BEATS[1] + 0.10;
+      var ATTACK = 0.20, PEAK = GLOW_START + ATTACK, SUSTAIN_END = GLOW_START + 0.55;
+      var drv = { t: GLOW_START };
+      tl.to(drv, {
+        t: DUR,
+        duration: DUR - GLOW_START,
+        ease: "none",
+        onUpdate: function(){
+          var t = drv.t, env;
+          if (t < PEAK){ env = (t - GLOW_START) / ATTACK; }
+          else if (t < SUSTAIN_END){ env = 1; }
+          else { env = 0.45; }                  // held rest glow
+          if (env < 0) env = 0; if (env > 1) env = 1;
+          var blur = 6 + 26 * env;
+          var a = 0.25 + 0.55 * env;
+          line2.style.textShadow = "0 0 " + blur + "px rgba(84,240,166," + a + ")";
+        }
+      }, GLOW_START);
+
+      // ════ Scene 3 (~2.7–3.861s): repo URL settles, everything holds ════
+      // mono URL rises softly into place; calm power3.out, then a quiet settle.
+      tl.fromTo("#url",
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 0.78, duration: 0.5, ease: "power3.out" },
+        2.72);
+
+      // gentle final settle on the whole lockup (allowed on the FINAL frame):
+      // a barely-perceptible scale ease into the hold. NO opacity-out / exit.
+      tl.to("#root .cta-lockup",
+        { scale: 1.012, duration: DUR - 3.30, ease: "sine.out", transformOrigin: "50% 50%" },
+        3.30);
+
+      window.__timelines["10-cta"] = tl;
+    })();
+  </script>
+</template>

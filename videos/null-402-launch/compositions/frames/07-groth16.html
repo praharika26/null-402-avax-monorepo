@@ -1,0 +1,218 @@
+<template
+  data-start="0" data-duration="5.355" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: neutral off-white grid + hairlines ── */
+    .gr-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .gr-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .gr-hairline.top{ top:58px; }
+    .gr-hairline.bottom{ bottom:58px; }
+
+    /* mono corner chrome */
+    .gr-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .gr-meta.tl{ top:80px; left:80px; }
+    .gr-meta.tr{ top:80px; right:80px; }
+
+    /* ── centered title stack, upper-third anchored, all within y ≤ 896 ── */
+    .gr-stack{
+      position:absolute;
+      top:300px;                 /* stack occupies ~300 → ~760, clear of keep-out */
+      left:50%;
+      width:1500px;
+      margin-left:-750px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      z-index:4;
+    }
+
+    /* line 1 — display value line */
+    .gr-l1{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:150px;
+      line-height:0.95;
+      letter-spacing:-0.012em;
+      color:#E8ECF1;
+      will-change:transform, opacity;
+    }
+    /* line 2 — the qualifier that reveals beneath on its cue */
+    .gr-l2{
+      margin-top:18px;
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:92px;
+      line-height:1.0;
+      letter-spacing:-0.006em;
+      color:#E8ECF1;
+      opacity:0.9;
+      will-change:transform, opacity;
+    }
+
+    /* mono badge — settles below the title; ticks to a green check */
+    .gr-badge{
+      margin-top:62px;
+      display:inline-flex;
+      align-items:center;
+      gap:22px;
+      padding:20px 38px;
+      border:1px solid rgba(232,236,241,0.20);
+      background:rgba(17,22,29,0.55);
+      will-change:transform, opacity;
+    }
+    .gr-badge-text{
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:34px;
+      letter-spacing:0.05em;
+      color:#E8ECF1;
+      opacity:0.82;
+    }
+    /* the check sits in a fixed-size box at the badge head */
+    .gr-check{
+      width:46px;
+      height:46px;
+      display:block;
+      overflow:visible;
+    }
+    .gr-check path{
+      fill:none;
+      stroke:#54F0A6;               /* THE one green hit */
+      stroke-width:6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+  </style>
+
+  <div id="root" data-composition-id="07-groth16" data-width="1920" data-height="1080">
+    <div class="gr-grid"></div>
+    <div class="gr-hairline top"></div>
+    <div class="gr-hairline bottom"></div>
+
+    <div class="gr-meta tl clip" data-start="0" data-duration="5.355" data-track-index="1">NULL-402 / 07</div>
+    <div class="gr-meta tr clip" data-start="0" data-duration="5.355" data-track-index="2">PROOF · VERIFIED</div>
+
+    <div class="gr-stack">
+      <div class="gr-l1" id="line1">Real Groth16</div>
+      <div class="gr-l2" id="line2">verified on Avalanche itself</div>
+
+      <div class="gr-badge" id="badge">
+        <svg class="gr-check" id="check" viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+          <path id="checkPath" d="M 9 24 L 19 35 L 38 12" />
+        </svg>
+        <span class="gr-badge-text">BN254 · pairing_check()</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 5.355;
+
+      // This is a DELIBERATE held / breather frame (titlecard-reveal).
+      // Exactly ONE restrained reveal move (line 1 slide-up + crossfade in),
+      // then line 2 and the badge settle on their VO cues, then the badge
+      // ticks to a green check — and the frame holds, with a subtle jitter
+      // at most. No exit tween. power3 only, never bouncy.
+
+      // ── Scene 1 (0.0–~1.4s): the ONE move — line 1 slides up + crossfades in.
+      // Hero (line 1) is fully visible well before t=0.5s.
+      tl.fromTo("#line1",
+        { y: 46, opacity: 0, scale: 0.965 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power3.out" },
+        0.10);
+
+      // corner chrome quietly establishes alongside the title
+      tl.fromTo("#root .gr-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.6, ease: "power2.out" },
+        0.30);
+
+      // ── Scene 2 (~1.4–~3.2s): line 2 reveals beneath on its cue ("verified
+      // on Avalanche itself"); then the mono badge settles below it.
+      tl.fromTo("#line2",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 0.9, duration: 0.6, ease: "power3.out" },
+        1.45);
+
+      tl.fromTo("#badge",
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+        2.35);
+
+      // ── Scene 3 (~3.2–5.355s): the badge ticks to a green check ✓.
+      // svg-path-draw: stroke-dasharray = path length, dashoffset length→0,
+      // power2.out (a pen lifts, never bounces). The sanctioned green beat.
+      var checkPath = document.getElementById("checkPath");
+      var len = checkPath.getTotalLength();
+      checkPath.style.strokeDasharray = len;
+      checkPath.style.strokeDashoffset = len;
+      tl.to("#checkPath",
+        { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" },
+        3.25);
+
+      // then fully still — held read. A single barely-perceptible jitter on the
+      // settled title stack so the long hold doesn't read as a freeze-frame.
+      // sine-wave-loop at the LOW end (sin(0)=0 → no jump from rest); finite
+      // tween, ease:"none", deterministic. Amplitude is tiny and shared by the
+      // whole stack as one collective breath.
+      var stack = document.querySelector(".gr-stack");
+      var IDLE_START = 3.95;
+      var IDLE_DUR = DUR - IDLE_START;          // ~1.4s
+      var CYCLES = 0.55;                          // ~2.5s/cycle — calm
+      var phase = { p: 0 };
+      tl.to(phase, {
+        p: Math.PI * 2 * CYCLES,
+        duration: IDLE_DUR,
+        ease: "none",
+        onUpdate: function(){
+          var y = Math.sin(phase.p) * 2.2;       // ±2.2px — barely perceptible
+          stack.style.transform = "translateY(" + y + "px)";
+        }
+      }, IDLE_START);
+
+      window.__timelines["07-groth16"] = tl;
+    })();
+  </script>
+</template>

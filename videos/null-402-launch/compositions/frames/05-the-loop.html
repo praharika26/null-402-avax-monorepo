@@ -1,0 +1,369 @@
+<template
+  data-start="0" data-duration="6.976" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: grid + hairlines (off-white, neutral). Fixed to .scene viewport, NOT the world. ── */
+    .loop-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .loop-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:6;
+    }
+    .loop-hairline.top{ top:58px; }
+    .loop-hairline.bottom{ bottom:58px; }
+
+    /* mono chrome corners — fixed to viewport */
+    .loop-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:7;
+    }
+    .loop-meta.tl{ top:80px; left:80px; }
+    .loop-meta.tr{ top:80px; right:80px; }
+
+    /* ── the virtual camera world: oversized canvas, all four stations pre-placed ── */
+    .loop-world{
+      position:absolute;
+      inset:0;
+      transform-origin:50% 50%;
+      will-change:transform;
+      z-index:2;
+    }
+    /* connector hairline runs through all four stations, anchored at world center row */
+    .loop-connector{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:4880px;          /* spans station 1 → station 4 (3×1500 + slack) */
+      margin-top:-1px;
+      margin-left:-122px;    /* connector starts ~122px left of station 1 center */
+      height:2px;
+      background:#E8ECF1;
+      opacity:0.30;
+      transform:scaleX(0);
+      transform-origin:left center;
+      z-index:0;
+    }
+
+    /* each station centered on its world X; vertical-centered around the connector row */
+    .loop-station{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:560px;
+      margin-left:-280px;
+      transform:translateY(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      z-index:2;
+    }
+    .loop-station.s1{ margin-left:calc(-280px + 0px); }
+    .loop-station.s2{ margin-left:calc(-280px + 1500px); }
+    .loop-station.s3{ margin-left:calc(-280px + 3000px); }
+    .loop-station.s4{ margin-left:calc(-280px + 4500px); }
+
+    .loop-glyph{
+      width:168px;
+      height:168px;
+      margin-bottom:34px;
+    }
+    .loop-glyph path,
+    .loop-glyph circle,
+    .loop-glyph line,
+    .loop-glyph polyline{
+      fill:none;
+      stroke:#E8ECF1;
+      stroke-width:5;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .loop-idx{
+      font-family:"JetBrains Mono", monospace;
+      font-size:22px;
+      letter-spacing:0.18em;
+      color:#E8ECF1;
+      opacity:0.5;
+      margin-bottom:12px;
+    }
+    .loop-name{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:96px;
+      line-height:1.0;
+      letter-spacing:-0.01em;
+      color:#E8ECF1;
+      will-change:transform, opacity;
+    }
+    .loop-callout{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:34px;
+      line-height:1.2;
+      letter-spacing:0.01em;
+      color:#E8ECF1;
+      opacity:0.62;
+      margin-top:20px;
+      will-change:transform, opacity;
+    }
+
+    /* small node mark where each station meets the connector */
+    .loop-node{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:14px;
+      height:14px;
+      margin-top:-7px;
+      margin-left:-7px;
+      background:#0A0C10;
+      border:2px solid #E8ECF1;
+      z-index:1;
+      will-change:transform, opacity;
+    }
+    .loop-node.s1{ margin-left:calc(-7px + 0px); }
+    .loop-node.s2{ margin-left:calc(-7px + 1500px); }
+    .loop-node.s3{ margin-left:calc(-7px + 3000px); }
+    .loop-node.s4{ margin-left:calc(-7px + 4500px); }
+  </style>
+
+  <div id="root" data-composition-id="05-the-loop" data-width="1920" data-height="1080">
+    <div class="loop-grid"></div>
+
+    <div data-layout-allow-overflow class="loop-world" id="loop-world">
+      <div data-layout-allow-overflow class="loop-connector clip" data-start="0" data-duration="6.976" data-track-index="1"></div>
+
+      <div data-layout-allow-overflow class="loop-node s1 clip" data-start="0" data-duration="6.976" data-track-index="2"></div>
+      <div data-layout-allow-overflow class="loop-node s2 clip" data-start="0" data-duration="6.976" data-track-index="3"></div>
+      <div data-layout-allow-overflow class="loop-node s3 clip" data-start="0" data-duration="6.976" data-track-index="4"></div>
+      <div data-layout-allow-overflow class="loop-node s4 clip" data-start="0" data-duration="6.976" data-track-index="5"></div>
+
+      <!-- STATION 1 — DEPOSIT : note → pool glyph -->
+      <div data-layout-allow-overflow class="loop-station s1" id="st1">
+        <svg class="loop-glyph" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <!-- a note (rect) -->
+          <path id="g1-note" d="M 40 28 L 128 28 L 128 84 L 40 84 Z" />
+          <!-- fold/arrow dropping into the pool -->
+          <path id="g1-arrow" d="M 84 84 L 84 116" />
+          <path id="g1-arrowhead" d="M 70 104 L 84 118 L 98 104" />
+          <!-- the pool (ellipse rim) -->
+          <path id="g1-pool" d="M 36 132 Q 84 152 132 132" />
+          <path id="g1-pool2" d="M 36 132 Q 84 112 132 132" />
+        </svg>
+        <div data-layout-allow-overflow class="loop-idx clip" data-start="0" data-duration="6.976" data-track-index="6">01</div>
+        <div data-layout-allow-overflow class="loop-name clip" data-start="0" data-duration="6.976" data-track-index="7">DEPOSIT</div>
+        <div data-layout-allow-overflow class="loop-callout clip" data-start="0" data-duration="6.976" data-track-index="8">escrow a note</div>
+      </div>
+
+      <!-- STATION 2 — PROVE : lock / proof glyph -->
+      <div data-layout-allow-overflow class="loop-station s2" id="st2">
+        <svg class="loop-glyph" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <!-- lock body -->
+          <path id="g2-body" d="M 44 76 L 124 76 L 124 140 L 44 140 Z" />
+          <!-- shackle -->
+          <path id="g2-shackle" d="M 58 76 L 58 56 Q 58 30 84 30 Q 110 30 110 56 L 110 76" />
+          <!-- keyhole proof mark -->
+          <path id="g2-key" d="M 84 98 L 84 118" />
+        </svg>
+        <div data-layout-allow-overflow class="loop-idx clip" data-start="0" data-duration="6.976" data-track-index="9">02</div>
+        <div data-layout-allow-overflow class="loop-name clip" data-start="0" data-duration="6.976" data-track-index="10">PROVE</div>
+        <div data-layout-allow-overflow class="loop-callout clip" data-start="0" data-duration="6.976" data-track-index="11">locally</div>
+      </div>
+
+      <!-- STATION 3 — VERIFY : verifier / checkmark-in-frame glyph -->
+      <div data-layout-allow-overflow class="loop-station s3" id="st3">
+        <svg class="loop-glyph" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <!-- verifier frame -->
+          <path id="g3-frame" d="M 34 40 L 134 40 L 134 128 L 34 128 Z" />
+          <!-- check -->
+          <path id="g3-check" d="M 56 86 L 78 108 L 116 64" />
+        </svg>
+        <div data-layout-allow-overflow class="loop-idx clip" data-start="0" data-duration="6.976" data-track-index="12">03</div>
+        <div data-layout-allow-overflow class="loop-name clip" data-start="0" data-duration="6.976" data-track-index="13">VERIFY</div>
+        <div data-layout-allow-overflow class="loop-callout clip" data-start="0" data-duration="6.976" data-track-index="14">on Avalanche</div>
+      </div>
+
+      <!-- STATION 4 — SETTLE : payout glyph -->
+      <div data-layout-allow-overflow class="loop-station s4" id="st4">
+        <svg class="loop-glyph" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <!-- coin / payout disc -->
+          <circle id="g4-disc" cx="84" cy="72" r="38" />
+          <!-- value tick -->
+          <path id="g4-tick" d="M 84 54 L 84 90" />
+          <!-- payout arrow downward out -->
+          <path id="g4-out" d="M 84 118 L 84 146" />
+          <path id="g4-outhead" d="M 70 134 L 84 148 L 98 134" />
+        </svg>
+        <div data-layout-allow-overflow class="loop-idx clip" data-start="0" data-duration="6.976" data-track-index="15">04</div>
+        <div data-layout-allow-overflow class="loop-name clip" data-start="0" data-duration="6.976" data-track-index="16">SETTLE</div>
+        <div data-layout-allow-overflow class="loop-callout clip" data-start="0" data-duration="6.976" data-track-index="17">privately</div>
+      </div>
+    </div>
+
+    <div class="loop-hairline top"></div>
+    <div class="loop-hairline bottom"></div>
+
+    <div class="loop-meta tl clip" data-start="0" data-duration="6.976" data-track-index="18">NULL-402 / 05</div>
+    <div class="loop-meta tr clip" data-start="0" data-duration="6.976" data-track-index="19">THE LOOP · 4 STEPS</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 6.976;
+
+      // ── viewport-change camera (single-wrapper PAN). World point (ox,oy) lands
+      //    at (S*ox + x, S*oy + y). To center a station at world offset OX:
+      //    cam.x = -OX * S. Stations sit at world X = 0, 1500, 3000, 4500. ──
+      var world = document.getElementById("loop-world");
+      var cam = { scale: 1, x: 0, y: 0 };
+      function applyCamera(){
+        world.style.transform = "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.scale + ")";
+      }
+      // open centered on station 1 (offset 0 → x 0)
+      applyCamera();
+
+      var STA = [0, 1500, 3000, 4500];   // world offsets of the four stations
+      function panTo(offset, scale, start, dur){
+        tl.to(cam, {
+          x: -offset * scale,
+          scale: scale,
+          duration: dur,
+          ease: "power3.inOut",
+          onUpdate: applyCamera
+        }, start);
+      }
+
+      // ── self-draw helper: measure each path/shape, set up dash, draw to 0 ──
+      function drawGlyph(selector, at, span){
+        var els = gsap.utils.toArray(selector);
+        // measure
+        els.forEach(function(el){
+          var len = el.getTotalLength();
+          el.style.strokeDasharray = len;
+          el.style.strokeDashoffset = len;
+        });
+        var per = 0.42;
+        var stagger = els.length > 1 ? (span - per) / (els.length - 1) : 0;
+        els.forEach(function(el, i){
+          tl.to(el, {
+            strokeDashoffset: 0,
+            duration: per,
+            ease: "power2.out"
+          }, at + i * stagger);
+        });
+      }
+
+      // station group reveal: idx + name + callout. Name leads, callout lands on the VO cue word.
+      function revealStation(idSel, at){
+        tl.fromTo(idSel + " .loop-idx",
+          { opacity: 0, y: 12 },
+          { opacity: 0.5, y: 0, duration: 0.4, ease: "power2.out" }, at);
+        tl.fromTo(idSel + " .loop-name",
+          { opacity: 0, yPercent: 36, filter: "blur(9px)" },
+          { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, at + 0.06);
+        tl.fromTo(idSel + " .loop-callout",
+          { opacity: 0, y: 16 },
+          { opacity: 0.62, y: 0, duration: 0.42, ease: "power3.out" }, at + 0.38);
+      }
+      function revealNode(sel, at){
+        tl.fromTo(sel,
+          { opacity: 0, scale: 0.2 },
+          { opacity: 1, scale: 1, duration: 0.34, ease: "power3.out" }, at);
+      }
+
+      // mono corner chrome establishes quietly with the system
+      tl.fromTo("#root .loop-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.5, ease: "power2.out" }, 0.1);
+
+      // connector hairline extends right under the whole traverse
+      tl.fromTo("#root .loop-connector",
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 0.30, duration: 2.4, ease: "power2.out" }, 0.2);
+
+      // ── SCENE 1 (0.0–~1.7s): DEPOSIT — note→pool self-draws, callout "escrow a note" ──
+      drawGlyph("#root #st1 .loop-glyph path", 0.10, 1.05);
+      revealNode("#root .loop-node.s1", 0.20);
+      revealStation("#root #st1", 0.42);
+
+      // ── SCENE 2 (~1.7–~3.4s): pan to PROVE — lock/proof self-draws, callout "locally" ──
+      var P2 = 1.70;
+      panTo(STA[1], 1, P2, 0.95);
+      revealNode("#root .loop-node.s2", P2 + 0.55);
+      drawGlyph("#root #st2 .loop-glyph path", P2 + 0.55, 0.95);
+      revealStation("#root #st2", P2 + 0.78);
+
+      // ── SCENE 3 (~3.4–~5.1s): pan to VERIFY — verifier self-draws, callout "on Avalanche" ──
+      var P3 = 3.40;
+      panTo(STA[2], 1, P3, 0.95);
+      revealNode("#root .loop-node.s3", P3 + 0.55);
+      drawGlyph("#root #st3 .loop-glyph path", P3 + 0.55, 0.90);
+      revealStation("#root #st3", P3 + 0.78);
+
+      // ── SCENE 4 (~5.1–6.976s): pan to SETTLE — payout self-draws, callout "privately";
+      //    then camera eases OUT slightly to frame all four linked, holds still. ──
+      var P4 = 5.10;
+      panTo(STA[3], 1, P4, 0.92);
+      revealNode("#root .loop-node.s4", P4 + 0.50);
+      // disc is a <circle>, arrows/ticks are <path>; draw circle then paths
+      (function(){
+        var disc = document.querySelector("#root #st4 #g4-disc");
+        var len = disc.getTotalLength();
+        disc.style.strokeDasharray = len;
+        disc.style.strokeDashoffset = len;
+        disc.style.transformOrigin = "84px 72px";
+        disc.style.transform = "rotate(-90deg)";
+        tl.to(disc, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, P4 + 0.50);
+      })();
+      drawGlyph("#root #st4 .loop-glyph path", P4 + 0.72, 0.78);
+      revealStation("#root #st4", P4 + 0.74);
+
+      // camera eases out to frame all four on the grid (settle landing — no re-push after)
+      // center of the four stations is world offset 2250; pull scale down so all read.
+      var FRAME = 6.30;
+      tl.to(cam, {
+        x: -2250 * 0.305,
+        scale: 0.305,
+        duration: 0.66,
+        ease: "power3.out",
+        onUpdate: applyCamera
+      }, FRAME);
+
+      window.__timelines["05-the-loop"] = tl;
+    })();
+  </script>
+</template>

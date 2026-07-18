@@ -1,0 +1,285 @@
+<template
+  data-start="0" data-duration="4.373" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: graph-paper grid + hairlines (off-white, neutral) ── */
+    .leak-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .leak-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .leak-hairline.top{ top:58px; }
+    .leak-hairline.bottom{ bottom:58px; }
+
+    /* mono chrome corners */
+    .leak-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .leak-meta.tl{ top:80px; left:80px; }
+    .leak-meta.tr{ top:80px; right:80px; }
+
+    /* ── Scene 1: headline upper-third, ~55% width ── */
+    .leak-headline-wrap{
+      position:absolute;
+      top:236px;
+      left:50%;
+      width:1056px;            /* ~55% of 1920 */
+      margin-left:-528px;
+      text-align:center;
+      z-index:4;
+    }
+    .leak-headline{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:104px;
+      line-height:1.02;
+      letter-spacing:-0.012em;
+      color:#E8ECF1;
+      will-change:transform;
+    }
+    .leak-headline .w{
+      display:inline-block;
+      white-space:pre;
+      will-change:transform, filter, opacity;
+    }
+    /* emphasis-underline wrapper around "public" */
+    .leak-pub{
+      position:relative;
+      display:inline-block;
+    }
+    .leak-underline{
+      position:absolute;
+      left:-4px;
+      right:-4px;
+      bottom:-12px;
+      height:3px;
+      background:#E8ECF1;
+      transform:scaleX(0);
+      transform-origin:left center;
+      z-index:0;
+    }
+
+    /* faint mono ledger hairline beneath the headline */
+    .leak-ledger{
+      position:absolute;
+      top:486px;
+      left:50%;
+      width:760px;
+      margin-left:-380px;
+      height:1px;
+      background:#E8ECF1;
+      opacity:0.22;
+      transform:scaleX(0);
+      transform-origin:left center;
+      z-index:3;
+    }
+    .leak-ledger-tag{
+      position:absolute;
+      top:498px;
+      left:50%;
+      margin-left:-380px;
+      font-family:"JetBrains Mono", monospace;
+      font-size:14px;
+      letter-spacing:0.16em;
+      color:#E8ECF1;
+      opacity:0.34;
+      z-index:3;
+    }
+
+    /* ── Scene 2: three facts, left-aligned to mono indices ── */
+    .leak-facts{
+      position:absolute;
+      top:604px;
+      left:50%;
+      width:760px;
+      margin-left:-380px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      z-index:4;
+    }
+    .leak-fact{
+      display:flex;
+      align-items:baseline;
+      gap:40px;
+      will-change:transform, filter, opacity;
+    }
+    .leak-idx{
+      font-family:"JetBrains Mono", monospace;
+      font-size:26px;
+      letter-spacing:0.08em;
+      color:#E8ECF1;
+      opacity:0.5;
+      width:48px;
+      flex:0 0 48px;
+    }
+    .leak-fact-text{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:400;
+      font-size:68px;
+      line-height:1.04;
+      letter-spacing:-0.01em;
+      color:#E8ECF1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="01-the-leak" data-width="1920" data-height="1080">
+    <div class="leak-grid"></div>
+    <div class="leak-hairline top"></div>
+    <div class="leak-hairline bottom"></div>
+
+    <div class="leak-meta tl clip" data-start="0" data-duration="4.373" data-track-index="1">NULL-402 / 01</div>
+    <div class="leak-meta tr clip" data-start="0" data-duration="4.373" data-track-index="2">LEDGER · PUBLIC</div>
+
+    <div class="leak-headline-wrap">
+      <div class="leak-headline">
+        <span class="w clip" data-start="0" data-duration="4.373" data-track-index="3">Every </span>
+        <span class="w clip" data-start="0" data-duration="4.373" data-track-index="4">on-chain </span>
+        <span class="w clip" data-start="0" data-duration="4.373" data-track-index="5">payment </span>
+        <span class="w clip" data-start="0" data-duration="4.373" data-track-index="6">is </span>
+        <span class="leak-pub">
+          <span class="w clip" data-start="0" data-duration="4.373" data-track-index="7">public</span>
+          <span class="leak-underline clip" data-start="0" data-duration="4.373" data-track-index="8"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="leak-ledger clip" data-start="0" data-duration="4.373" data-track-index="9"></div>
+    <div class="leak-ledger-tag clip" data-start="0" data-duration="4.373" data-track-index="10">LEDGER · OPEN RECORD</div>
+
+    <div class="leak-facts">
+      <div class="leak-fact" id="fact1">
+        <span class="leak-idx clip" data-start="0" data-duration="4.373" data-track-index="11">01</span>
+        <span class="leak-fact-text clip" data-start="0" data-duration="4.373" data-track-index="12">who paid</span>
+      </div>
+      <div class="leak-fact" id="fact2">
+        <span class="leak-idx clip" data-start="0" data-duration="4.373" data-track-index="13">02</span>
+        <span class="leak-fact-text clip" data-start="0" data-duration="4.373" data-track-index="14">how much</span>
+      </div>
+      <div class="leak-fact" id="fact3">
+        <span class="leak-idx clip" data-start="0" data-duration="4.373" data-track-index="15">03</span>
+        <span class="leak-fact-text clip" data-start="0" data-duration="4.373" data-track-index="16">what for</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 4.373;
+
+      // ── Scene 1 (0.0–~1.0s): per-word staggered reveal of the headline ──
+      // dynamic-content-sequencing (word-by-word assembly) on a power3 settle.
+      var words = gsap.utils.toArray("#root .leak-headline .w");
+      tl.fromTo(words,
+        { yPercent: 42, filter: "blur(10px)", opacity: 0 },
+        { yPercent: 0, filter: "blur(0px)", opacity: 1,
+          duration: 0.5, ease: "power3.out", stagger: 0.11 },
+        0.05);
+
+      // faint mono ledger hairline draws beneath the line
+      tl.fromTo("#root .leak-ledger",
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 0.22, duration: 0.55, ease: "power3.out" },
+        0.62);
+      tl.fromTo("#root .leak-ledger-tag",
+        { opacity: 0, x: -10 },
+        { opacity: 0.34, x: 0, duration: 0.4, ease: "power2.out" },
+        0.78);
+
+      // mono corner chrome quietly establishes with the system
+      tl.fromTo("#root .leak-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.5, ease: "power2.out" },
+        0.15);
+
+      // ── Scene 2 (~1.0–~2.9s): three facts hard-cut in on a shared percussive beat ──
+      // kinetic-beat-slam: ONE BEATS array, DISTINCT entrance per row, short attacks.
+      var PULSE = 0.46;                          // sub-beat grid
+      var B0 = 1.05;                             // first hit (after headline settles)
+      var BEATS = [B0, B0 + PULSE, B0 + PULSE*2];
+
+      // 01 · who paid — slam (scale + blur), power4.out
+      tl.fromTo("#fact1 .leak-idx, #fact1 .leak-fact-text",
+        { scale: 1.32, filter: "blur(12px)", opacity: 0 },
+        { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.42, ease: "power4.out" },
+        BEATS[0]);
+
+      // 02 · how much — side snap, expo.out
+      tl.fromTo("#fact2 .leak-idx, #fact2 .leak-fact-text",
+        { x: -64, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" },
+        BEATS[1]);
+
+      // 03 · what for — rise, circ.out
+      tl.fromTo("#fact3 .leak-idx, #fact3 .leak-fact-text",
+        { y: 56, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.46, ease: "circ.out" },
+        BEATS[2]);
+
+      // ── Scene 3 (~2.9–4.373s): hold; thin off-white underline sweeps under "public" ──
+      // css-marker-patterns (highlight/underline sweep), left→right.
+      var sweepAt = BEATS[2] + 0.42;             // ≈ 3.39s
+      tl.fromTo("#root .leak-underline",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.5, ease: "power2.out" },
+        sweepAt);
+
+      // sine-wave-loop: subtle low-amplitude jitter on the held headline (LOW end).
+      // sin(0)=0 → no jump from settled state; finite phase tween, fades to rest in tail.
+      var jitterStart = sweepAt + 0.05;
+      var jitterDur = DUR - jitterStart;         // fills to end
+      var headline = document.querySelector("#root .leak-headline");
+      var phase = { p: 0 };
+      var CYCLES = 0.55;                          // ~1 gentle breath in the window
+      var FADE_FRAC = 0.3;
+      tl.to(phase, {
+        p: Math.PI * 2 * CYCLES,
+        duration: jitterDur,
+        ease: "none",
+        onUpdate: function(){
+          var t = phase.p / (Math.PI * 2 * CYCLES);          // 0→1
+          var env = t < 1 - FADE_FRAC ? 1 : (1 - t) / FADE_FRAC;
+          var y = Math.sin(phase.p) * 2.4 * env;             // ±2.4px, low end
+          headline.style.transform = "translateY(" + y + "px)";
+        }
+      }, jitterStart);
+
+      window.__timelines["01-the-leak"] = tl;
+    })();
+  </script>
+</template>

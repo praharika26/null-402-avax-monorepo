@@ -1,0 +1,362 @@
+<template
+  data-start="0" data-duration="4.821" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: grid + hairlines (off-white, neutral). Fixed to viewport, NOT the camera world. ── */
+    .pool-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .pool-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:9;
+    }
+    .pool-hairline.top{ top:58px; }
+    .pool-hairline.bottom{ bottom:58px; }
+
+    /* mono chrome corners — fixed to viewport */
+    .pool-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:10;
+    }
+    .pool-meta.tl{ top:80px; left:80px; }
+    .pool-meta.tr{ top:80px; right:80px; }
+
+    /* ── the camera world: scale (outer) + counter-translate (inner) push-in onto the hub ── */
+    .pool-cam-outer{
+      position:absolute;
+      inset:0;
+      transform-origin:50% 50%;
+      will-change:transform;
+      z-index:2;
+    }
+    .pool-cam-inner{
+      position:absolute;
+      inset:0;
+      will-change:transform;
+    }
+
+    /* SVG connector layer — hub → each node. Behind the nodes. */
+    .pool-lines{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    /* the elliptical ring stage; centered slightly high (~y 420) via the inner translate */
+    .pool-stage{
+      position:absolute;
+      inset:0;
+      z-index:2;
+    }
+
+    /* center hub "root" label */
+    .pool-hub{
+      position:absolute;
+      left:960px;
+      top:420px;
+      transform:translate(-50%,-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      z-index:5;
+      will-change:transform, opacity;
+    }
+    .pool-hub-ring{
+      width:152px;
+      height:152px;
+      border:2px solid #E8ECF1;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+    }
+    .pool-hub-dot{
+      width:18px;
+      height:18px;
+      background:#E8ECF1;
+      border-radius:50%;
+    }
+    .pool-hub-label{
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:500;
+      font-size:64px;
+      line-height:1.0;
+      letter-spacing:-0.01em;
+      color:#E8ECF1;
+    }
+    .pool-hub-tag{
+      font-family:"JetBrains Mono", monospace;
+      font-size:18px;
+      letter-spacing:0.22em;
+      text-transform:uppercase;
+      color:#E8ECF1;
+      opacity:0.5;
+    }
+
+    /* deposit nodes — small off-white circles on the ring */
+    .pool-node{
+      position:absolute;
+      left:960px;
+      top:420px;
+      width:34px;
+      height:34px;
+      margin-left:-17px;
+      margin-top:-17px;
+      border-radius:50%;
+      border:2px solid #E8ECF1;
+      background:#11161D;
+      box-sizing:border-box;
+      z-index:3;
+      will-change:transform, opacity, filter;
+    }
+    .pool-node .pool-node-core{
+      position:absolute;
+      inset:9px;
+      border-radius:50%;
+      background:#E8ECF1;
+      opacity:0.85;
+    }
+
+    /* the spend pulse that travels from one node to the hub */
+    .pool-pulse{
+      position:absolute;
+      left:960px;
+      top:420px;
+      width:20px;
+      height:20px;
+      margin-left:-10px;
+      margin-top:-10px;
+      border-radius:50%;
+      background:#E8ECF1;
+      box-shadow:0 0 18px rgba(232,236,241,0.55);
+      opacity:0;
+      z-index:4;
+      will-change:transform, opacity;
+    }
+  </style>
+
+  <div id="root" data-composition-id="08-one-pool" data-width="1920" data-height="1080">
+    <div class="pool-grid"></div>
+
+    <div class="pool-cam-outer" id="pool-cam-outer">
+      <div class="pool-cam-inner" id="pool-cam-inner">
+
+        <svg class="pool-lines" id="pool-lines" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <!-- connector lines injected by script: hub → each node -->
+        </svg>
+
+        <div class="pool-stage" id="pool-stage">
+          <!-- deposit nodes injected by script -->
+
+          <div class="pool-pulse" id="pool-pulse"></div>
+
+          <div class="pool-hub" id="pool-hub">
+            <div class="pool-hub-ring"><div class="pool-hub-dot"></div></div>
+            <div class="pool-hub-label">root</div>
+            <div class="pool-hub-tag">shared pool</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="pool-hairline top"></div>
+    <div class="pool-hairline bottom"></div>
+
+    <div class="pool-meta tl clip" data-start="0" data-duration="4.821" data-track-index="1">NULL-402 / 08</div>
+    <div class="pool-meta tr clip" data-start="0" data-duration="4.821" data-track-index="2">ONE POOL</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 4.821;
+
+      // ── geometry: elliptical ring around the hub, centered slightly high ──
+      var CX = 960, CY = 420;          // hub center (matches CSS left/top)
+      var RX = 560, RY = 318;          // ellipse radii (RX > RY reads as perspective)
+      var N  = 9;                       // deposit node count (4–12 range)
+
+      var stage = document.getElementById("pool-stage");
+      var pulse = document.getElementById("pool-pulse");
+      var linesSvg = document.getElementById("pool-lines");
+
+      // node angles derived from element INDEX (fixed math, deterministic — no Math.random).
+      // start at top (-90°) and walk evenly around the ring.
+      var nodes = [];
+      var positions = [];
+      for (var i = 0; i < N; i++){
+        var ang = (-Math.PI / 2) + (i / N) * Math.PI * 2;
+        var nx = CX + Math.cos(ang) * RX;
+        var ny = CY + Math.sin(ang) * RY;
+        positions.push({ x: nx, y: ny, ang: ang });
+
+        // connector line hub → node (drawn behind nodes)
+        var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", CX);
+        line.setAttribute("y1", CY);
+        line.setAttribute("x2", nx);
+        line.setAttribute("y2", ny);
+        line.setAttribute("stroke", "#E8ECF1");
+        line.setAttribute("stroke-width", "1.5");
+        line.setAttribute("stroke-opacity", "0.32");
+        var len = Math.hypot(nx - CX, ny - CY);
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len;
+        line.dataset.index = String(i);
+        linesSvg.appendChild(line);
+
+        // deposit node — placement is owned entirely by the GSAP fromTo below
+        // (x/y carry the ring offset, scale carries the spring-pop). No inline
+        // CSS transform here, to avoid a GSAP/CSS transform conflict.
+        var node = document.createElement("div");
+        node.className = "pool-node";
+        var core = document.createElement("div");
+        core.className = "pool-node-core";
+        node.appendChild(core);
+        stage.appendChild(node);
+        nodes.push(node);
+      }
+
+      var nodeEls = stage.querySelectorAll(".pool-node");
+      var lineEls = linesSvg.querySelectorAll("line");
+
+      // index of the node that emits the "spend" pulse (deterministic — a fixed index)
+      var SPEND = 2;                    // upper-right-ish node
+      var sp = positions[SPEND];
+
+      // hide the per-element entrants at t=0 so nothing piles at hub center before
+      // its entrance fires (the fromTo's restate the from-position when they run).
+      tl.set(nodeEls, { opacity: 0, scale: 0 }, 0);
+      tl.set("#root #pool-hub", { opacity: 0 }, 0);
+
+      // ── viewport corner chrome establishes quietly ──
+      tl.fromTo("#root .pool-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.5, ease: "power2.out" }, 0.10);
+
+      // ============================================================
+      // SCENE 1 (0.0–~2.0s): nodes spring into the ring; hub establishes;
+      //   connectors draw hub→node. Hero (hub) visible by t≤0.5s.
+      // ============================================================
+
+      // hub "root" core establishes immediately (hero visible early)
+      tl.fromTo("#root #pool-hub",
+        { opacity: 0, scale: 0.6 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0.12);
+
+      // deposit nodes spring-pop into the ring (scale 0→1), staggered by index.
+      // power3.out — clean settle, no overshoot (no back/elastic per frame rules).
+      for (var j = 0; j < nodeEls.length; j++){
+        (function(el, p, k){
+          tl.fromTo(el,
+            { opacity: 0, scale: 0,
+              x: (p.x - CX), y: (p.y - CY) },
+            { opacity: 1, scale: 1,
+              x: (p.x - CX), y: (p.y - CY),
+              duration: 0.5, ease: "power3.out" },
+            0.42 + k * 0.075);
+        })(nodeEls[j], positions[j], j);
+      }
+
+      // connectors draw outward from hub to each node, after nodes land
+      for (var m = 0; m < lineEls.length; m++){
+        tl.to(lineEls[m],
+          { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
+          0.95 + m * 0.045);
+      }
+
+      // ============================================================
+      // SCENE 2 (~2.0–~3.6s): on "can't be traced" — one node emits a spend
+      //   pulse toward the hub; its connector fades to nothing (the link to a
+      //   specific deposit dissolves); the ring drops to depth blur, focus on hub.
+      // ============================================================
+
+      // the spending node briefly brightens — "the spend originates here" — then the
+      // pulse leaves and the node relaxes back to indistinguishable.
+      tl.fromTo(nodeEls[SPEND].querySelector(".pool-node-core"),
+        { opacity: 0.85 },
+        { opacity: 1, duration: 0.18, ease: "power2.out" }, 2.00);
+
+      // spend pulse: place at the spending node, travel to the hub center, fade out
+      tl.set(pulse, { x: (sp.x - CX), y: (sp.y - CY), opacity: 0, scale: 1 }, 2.00);
+      tl.fromTo(pulse,
+        { x: (sp.x - CX), y: (sp.y - CY), opacity: 0, scale: 1 },
+        { opacity: 1, duration: 0.18, ease: "power2.out" }, 2.02);
+      tl.to(pulse,
+        { x: 0, y: 0, scale: 0.6, duration: 0.62, ease: "power3.inOut" }, 2.10);
+      tl.to(pulse,
+        { opacity: 0, duration: 0.22, ease: "power2.out" }, 2.62);
+
+      // the spending node's connector fades to nothing — the traceable link dissolves
+      tl.to(lineEls[SPEND],
+        { attr: { "stroke-opacity": 0 }, duration: 0.55, ease: "power2.inOut" }, 2.30);
+      // and the node settles back to anonymous brightness with the rest of the ring
+      tl.to(nodeEls[SPEND].querySelector(".pool-node-core"),
+        { opacity: 0.85, duration: 0.45, ease: "power2.inOut" }, 2.40);
+
+      // ring drops to depth blur — every deposit reads as one indistinguishable ring.
+      // blur + dim the nodes and the connectors; the hub stays sharp (focal pull).
+      for (var b = 0; b < nodeEls.length; b++){
+        tl.to(nodeEls[b],
+          { filter: "blur(6px)", opacity: 0.5, duration: 0.7, ease: "power2.inOut" }, 2.55);
+      }
+      tl.to("#root .pool-lines",
+        { filter: "blur(5px)", opacity: 0.55, duration: 0.7, ease: "power2.inOut" }, 2.55);
+
+      // ============================================================
+      // SCENE 3 (~3.6–4.821s): camera eases IN on the hub "root" via
+      //   coordinate-target-zoom (outer scale + inner counter-translate so the
+      //   off-center hub lands at viewport center); held still to the end.
+      // ============================================================
+
+      // hub world offset from canvas center → counter-translate = -offset
+      var OFFSET_X = CX - 960;          // 0
+      var OFFSET_Y = CY - 540;          // -120 (hub sits above midline)
+      var ZOOM = 1.7;
+
+      tl.to("#pool-cam-outer",
+        { scale: ZOOM, duration: 0.95, ease: "power3.inOut" }, 3.55);
+      tl.to("#pool-cam-inner",
+        { x: -OFFSET_X, y: -OFFSET_Y, duration: 0.95, ease: "power3.inOut" }, 3.55);
+
+      // held still through the tail (no exit tween — root transition owns the exit)
+
+      window.__timelines["08-one-pool"] = tl;
+    })();
+  </script>
+</template>

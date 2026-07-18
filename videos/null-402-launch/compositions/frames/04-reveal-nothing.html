@@ -1,0 +1,341 @@
+<template
+  data-start="0" data-duration="4.608" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+      perspective:1900px;            /* REQUIRED for the book-open rotateY */
+    }
+
+    /* ── permanent system furniture: neutral off-white grid + hairlines ── */
+    .rv-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .rv-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .rv-hairline.top{ top:58px; }
+    .rv-hairline.bottom{ bottom:58px; }
+
+    /* mono corner chrome */
+    .rv-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .rv-meta.tl{ top:80px; left:80px; }
+    .rv-meta.tr{ top:80px; right:80px; }
+
+    /* ── the two-panel split stage ── */
+    .rv-stage{
+      position:absolute;
+      top:198px;                  /* panels live 198 → 822  (≤ 896 keep-out) */
+      left:50%;
+      width:1500px;
+      margin-left:-750px;
+      height:624px;
+      display:flex;
+      gap:84px;
+      transform-style:preserve-3d;
+      z-index:4;
+    }
+    .rv-panel{
+      position:relative;
+      width:708px;
+      flex:0 0 708px;
+      height:100%;
+      box-sizing:border-box;
+      padding:52px 56px;
+      background:#11161D;
+      border:1px solid rgba(232,236,241,0.18);
+      display:flex;
+      flex-direction:column;
+      transform-style:preserve-3d;
+      will-change:transform, opacity;
+    }
+    /* left faces right → shadow falls right */
+    .rv-panel.left{
+      box-shadow:24px 26px 64px rgba(0,0,0,0.55);
+    }
+    /* right faces left → shadow falls left */
+    .rv-panel.right{
+      box-shadow:-24px 26px 64px rgba(0,0,0,0.55);
+    }
+
+    /* panel header */
+    .rv-kicker{
+      font-family:"JetBrains Mono", monospace;
+      font-size:14px;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+      color:#E8ECF1;
+      opacity:0.4;
+      margin-bottom:14px;
+    }
+    .rv-title{
+      font-weight:400;
+      font-size:72px;
+      line-height:0.96;
+      letter-spacing:-0.01em;
+      color:#E8ECF1;
+    }
+    .rv-title.mono{
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:60px;
+      letter-spacing:-0.005em;
+    }
+    .rv-rule{
+      margin-top:26px;
+      height:1px;
+      width:100%;
+      background:#E8ECF1;
+      opacity:0.22;
+    }
+
+    /* ── left: leaking fields, struck one per cue ── */
+    .rv-fields{
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      gap:30px;
+    }
+    .rv-field{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      align-self:flex-start;
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:46px;
+      letter-spacing:0.01em;
+      color:#E8ECF1;
+      will-change:transform, opacity;
+    }
+    .rv-field .rv-fname{
+      position:relative;
+      z-index:1;
+    }
+    /* off-white strike sweep (css-marker-patterns highlight/strike, left→right) */
+    .rv-strike{
+      position:absolute;
+      top:50%;
+      left:-6px;
+      right:-6px;
+      height:3px;
+      margin-top:-1.5px;
+      background:#E8ECF1;
+      transform:scaleX(0);
+      transform-origin:left center;
+      z-index:2;
+    }
+
+    /* ── right: the single proof line resolving to "valid" ── */
+    .rv-proof{
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+    .rv-proof-line{
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:30px;
+      letter-spacing:0.02em;
+      color:#E8ECF1;
+      opacity:0.62;
+      will-change:transform, opacity;
+    }
+    .rv-proof-hash{
+      font-family:"JetBrains Mono", monospace;
+      font-weight:400;
+      font-size:25px;
+      letter-spacing:0.04em;
+      color:#E8ECF1;
+      opacity:0.34;
+      word-break:break-all;
+      max-width:560px;
+      will-change:transform, opacity;
+    }
+    /* the green pill badge — THE one green hit */
+    .rv-pill{
+      align-self:flex-start;
+      margin-top:18px;
+      padding:18px 40px;
+      background:#54F0A6;
+      color:#06140C;
+      font-family:"Space Grotesk", sans-serif;
+      font-weight:700;
+      font-size:42px;
+      letter-spacing:0.02em;
+      transform-origin:0% 50%;       /* inner edge = left edge of right panel */
+      will-change:transform, opacity, filter;
+    }
+  </style>
+
+  <div id="root" data-composition-id="04-reveal-nothing" data-width="1920" data-height="1080">
+    <div class="rv-grid"></div>
+    <div class="rv-hairline top"></div>
+    <div class="rv-hairline bottom"></div>
+
+    <div class="rv-meta tl clip" data-start="0" data-duration="4.608" data-track-index="1">NULL-402 / 04</div>
+    <div class="rv-meta tr clip" data-start="0" data-duration="4.608" data-track-index="2">PROOF · NOT DATA</div>
+
+    <div class="rv-stage">
+      <!-- LEFT PANEL — public leaks -->
+      <div class="rv-panel left" id="panelLeft">
+        <div class="rv-kicker">LEDGER · OPEN</div>
+        <div class="rv-title">PUBLIC</div>
+        <div class="rv-rule"></div>
+        <div class="rv-fields">
+          <div class="rv-field" id="field1">
+            <span class="rv-fname">wallet</span>
+            <span class="rv-strike" id="strike1"></span>
+          </div>
+          <div class="rv-field" id="field2">
+            <span class="rv-fname">amount</span>
+            <span class="rv-strike" id="strike2"></span>
+          </div>
+          <div class="rv-field" id="field3">
+            <span class="rv-fname">endpoint</span>
+            <span class="rv-strike" id="strike3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL — one proof, resolving to valid -->
+      <div class="rv-panel right" id="panelRight">
+        <div class="rv-kicker">ZK · PROOF</div>
+        <div class="rv-title mono">null-402</div>
+        <div class="rv-rule"></div>
+        <div class="rv-proof">
+          <div class="rv-proof-line" id="proofLine">verify(π) →</div>
+          <div class="rv-proof-hash" id="proofHash">0x9f3a…c41e</div>
+          <div class="rv-pill" id="pill">valid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 4.608;
+
+      // ════ Scene 1 (0.0–~1.0s): mirrored book-open split-tilt entry ════
+      // split-tilt-cards: left enters from left wing (+rotateY, faces right),
+      // right enters from right wing (−rotateY, faces left). fromTo so the
+      // collapsed off-screen state is exact at t=0. power3.out, no overshoot.
+      var TILT = 13;
+      tl.fromTo("#panelLeft",
+        { x: -360, rotateY: TILT + 6, scale: 0.9, opacity: 0 },
+        { x: 0, rotateY: TILT, scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" },
+        0.05);
+      tl.fromTo("#panelRight",
+        { x: 360, rotateY: -TILT - 6, scale: 0.9, opacity: 0 },
+        { x: 0, rotateY: -TILT, scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" },
+        0.20);
+
+      // corner chrome quietly establishes
+      tl.fromTo("#root .rv-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.5, ease: "power2.out" },
+        0.30);
+
+      // left fields settle in just behind the panels (so they're readable
+      // before the strikes land); right proof line + hash resolve in too.
+      tl.fromTo(["#field1","#field2","#field3"],
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", stagger: 0.08 },
+        0.55);
+      tl.fromTo(["#proofLine","#proofHash"],
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 0.62, duration: 0.42, ease: "power3.out", stagger: 0.08 },
+        0.62);
+      // hash trails to its dimmer rest after the entrance settles
+      tl.to("#proofHash",
+        { opacity: 0.34, duration: 0.3, ease: "power2.out" },
+        1.08);
+
+      // ════ Scene 2 (~1.0–~3.0s): strike each leak on its VO cue ════
+      // "No wallet. No amount. No endpoint" — off-white strike sweep,
+      // css-marker-patterns (scaleX 0→1, left→right, power2.out).
+      tl.fromTo("#strike1",
+        { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 1.20);
+      tl.to("#field1", { opacity: 0.4, duration: 0.34, ease: "power2.out" }, 1.20);
+
+      tl.fromTo("#strike2",
+        { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 1.90);
+      tl.to("#field2", { opacity: 0.4, duration: 0.34, ease: "power2.out" }, 1.90);
+
+      tl.fromTo("#strike3",
+        { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 2.60);
+      tl.to("#field3", { opacity: 0.4, duration: 0.34, ease: "power2.out" }, 2.60);
+
+      // ════ Scene 3 (~3.0–4.608s): proof resolves → green "valid" pill ════
+      // spring-pop-entrance (power3.out, no overshoot) at the panel's inner
+      // edge; the proof line brightens to full as it commits.
+      tl.to("#proofLine",
+        { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.10);
+
+      var pillAt = 3.30;            // lands on "valid"
+      tl.fromTo("#pill",
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" },
+        pillAt);
+
+      // asr-keyword-glow: the one green keyword glows as it's "spoken" —
+      // attack→sustain→rest envelope on a green text/box glow. Single linear
+      // driver, ease:"none", deterministic; settles to a held rest glow.
+      var pill = document.querySelector("#pill");
+      var GLOW_START = pillAt + 0.12;
+      var GLOW_END   = DUR;
+      var ATTACK = 0.22, PEAK = GLOW_START + ATTACK, SUSTAIN_END = GLOW_START + 0.6;
+      var drv = { t: GLOW_START };
+      tl.to(drv, {
+        t: GLOW_END,
+        duration: GLOW_END - GLOW_START,
+        ease: "none",
+        onUpdate: function(){
+          var t = drv.t, env;
+          if (t < PEAK){ env = (t - GLOW_START) / ATTACK; }
+          else if (t < SUSTAIN_END){ env = 1; }
+          else { env = 0.45; }                 // held rest glow
+          if (env < 0) env = 0; if (env > 1) env = 1;
+          var blur = 8 + 30 * env;
+          var a = 0.25 + 0.55 * env;
+          pill.style.boxShadow = "0 0 " + blur + "px rgba(84,240,166," + a + ")";
+        }
+      }, GLOW_START);
+
+      window.__timelines["04-reveal-nothing"] = tl;
+    })();
+  </script>
+</template>

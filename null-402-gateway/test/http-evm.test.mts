@@ -164,7 +164,7 @@ await test("VERIFY_MODE=evm + eth_call returns true → 200 (real gateway code p
       EVM_RPC_URL: rpc.url,
       EVM_CHAIN_ID: "43113",
       VERIFIER_CONTRACT_ID: "0x0000000000000000000000000000000000000001",
-      KNOWN_ROOTS: "",
+      KNOWN_ROOTS: FIXTURE_ROOT, // production requires configured roots (fail-closed)
     };
     const header = await paymentHeader("/v1/price/BTC", 1000, "0xGATEWAY");
     const res = await app.fetch(
@@ -191,7 +191,7 @@ await test("VERIFY_MODE=evm + eth_call returns false → 402 payment-rejected", 
       EVM_RPC_URL: rpc.url,
       EVM_CHAIN_ID: "43113",
       VERIFIER_CONTRACT_ID: "0x0000000000000000000000000000000000000001",
-      KNOWN_ROOTS: "",
+      KNOWN_ROOTS: FIXTURE_ROOT, // production requires configured roots (fail-closed)
     };
     const header = await paymentHeader("/v1/price/BTC", 1000, "0xGATEWAY2");
     const res = await app.fetch(
@@ -232,5 +232,30 @@ await test("VERIFY_MODE=evm + KNOWN_ROOTS set rejects an unlisted root as unknow
   }
 });
 
-console.log(`\n${passed}/3 checks passed`);
+await test("VERIFY_MODE=evm + empty KNOWN_ROOTS + payment → 503 roots-unconfigured (fail closed)", async () => {
+  const rpc = await startStubRpc(() => true);
+  try {
+    const env: any = {
+      PAYMENT_KV: KV,
+      PAYMENT_PAYTO: "0xGATEWAY4",
+      VERIFY_MODE: "evm",
+      EVM_RPC_URL: rpc.url,
+      EVM_CHAIN_ID: "43113",
+      VERIFIER_CONTRACT_ID: "0x0000000000000000000000000000000000000001",
+      KNOWN_ROOTS: "", // unconfigured — must NOT fall through to accepting any root
+    };
+    const header = await paymentHeader("/v1/price/BTC", 1000, "0xGATEWAY4");
+    const res = await app.fetch(
+      new Request("http://gw/v1/price/BTC", { headers: { "X-PAYMENT": header } }),
+      env,
+    );
+    assert.equal(res.status, 503);
+    const body = await res.json();
+    assert.equal(body.error, "roots-unconfigured");
+  } finally {
+    await rpc.close();
+  }
+});
+
+console.log(`\n${passed}/4 checks passed`);
 console.log(process.exitCode ? "FAILED" : "ALL PASS");

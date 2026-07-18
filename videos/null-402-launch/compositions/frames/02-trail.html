@@ -1,0 +1,320 @@
+<template
+  data-start="0" data-duration="4.181" data-track-index="0">
+  <style>
+    @font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-500.woff2") format("woff2");}
+    @font-face{font-family:"Space Grotesk";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2");}
+
+    #root{
+      position:relative;
+      width:1920px;
+      height:1080px;
+      background:#0A0C10;
+      overflow:hidden;
+      font-family:"Space Grotesk", sans-serif;
+      container-type:size;
+    }
+
+    /* ── permanent system furniture: graph-paper grid + hairlines (off-white, neutral) ── */
+    .trail-grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(232,236,241,0.055) 0 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,236,241,0.055) 0 1px, transparent 1px);
+      background-size:38.4px 38.4px;
+      z-index:0;
+    }
+    .trail-hairline{
+      position:absolute;
+      left:80px;
+      right:80px;
+      height:1.5px;
+      background:#E8ECF1;
+      opacity:0.55;
+      z-index:1;
+    }
+    .trail-hairline.top{ top:58px; }
+    .trail-hairline.bottom{ bottom:58px; }
+
+    /* mono chrome corners */
+    .trail-meta{
+      position:absolute;
+      font-family:"JetBrains Mono", monospace;
+      font-size:15px;
+      letter-spacing:0.06em;
+      color:#E8ECF1;
+      opacity:0.5;
+      z-index:3;
+    }
+    .trail-meta.tl{ top:80px; left:80px; }
+    .trail-meta.tr{ top:80px; right:80px; }
+
+    /* ── the leaked ledger row — the repeating visual motif ── */
+    /* Every row is identical: one agent's identical calls. JetBrains Mono. */
+    .trail-row{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:1180px;
+      margin-left:-590px;          /* self-centre horizontally */
+      height:64px;
+      margin-top:-32px;            /* self-centre vertically about its own anchor */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:"JetBrains Mono", monospace;
+      font-size:30px;
+      letter-spacing:0.04em;
+      white-space:nowrap;
+      color:#E8ECF1;
+      will-change:transform, filter, opacity;
+      --dof:0px;
+      filter:blur(var(--dof));
+      z-index:5;
+    }
+    .trail-row .brk{ opacity:0.45; }
+    .trail-row .dot{ opacity:0.4; padding:0 22px; }
+
+    /* the originating, hero row that types in dead-centre — sits on top */
+    .trail-row.hero{
+      z-index:9;
+      font-size:34px;
+    }
+    .trail-row .seg{ display:inline-block; }
+    .trail-cursor{
+      display:inline-block;
+      width:16px;
+      margin-left:6px;
+      color:#E8ECF1;
+    }
+
+    /* faint baseline rule under the hero row while it types */
+    .trail-baseline{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:1180px;
+      margin-left:-590px;
+      margin-top:40px;
+      height:1px;
+      background:#E8ECF1;
+      opacity:0.22;
+      transform:scaleX(0);
+      transform-origin:left center;
+      z-index:6;
+    }
+    .trail-tag{
+      position:absolute;
+      top:50%;
+      left:50%;
+      margin-left:-590px;
+      margin-top:52px;
+      font-family:"JetBrains Mono", monospace;
+      font-size:14px;
+      letter-spacing:0.16em;
+      color:#E8ECF1;
+      opacity:0;
+      z-index:6;
+    }
+
+    /* Full-bleed container so the absolutely-positioned rows centre against
+       #root (top:50% → y=540). The crowd is shifted UP via a per-row LIFT in JS
+       (not a parent transform — that would establish a new containing block and
+       break the rows' centring) so its lowest row + entrance stay inside y≤896. */
+    .trail-stack{
+      position:absolute;
+      inset:0;
+      z-index:5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="02-trail" data-width="1920" data-height="1080">
+    <div class="trail-grid"></div>
+    <div class="trail-hairline top"></div>
+    <div class="trail-hairline bottom"></div>
+
+    <div class="trail-meta tl clip" data-start="0" data-duration="4.181" data-track-index="1">NULL-402 / 02</div>
+    <div class="trail-meta tr clip" data-start="0" data-duration="4.181" data-track-index="2">TRAIL · ONE AGENT</div>
+
+    <!-- Scene 1 — the single originating call, types in dead-centre -->
+    <div class="trail-baseline clip" data-start="0" data-duration="4.181" data-track-index="3"></div>
+    <div class="trail-tag clip" data-start="0" data-duration="4.181" data-track-index="4">EVERY CALL · LOGGED</div>
+
+    <div class="trail-row hero clip" id="hero-row" data-start="0" data-duration="4.181" data-track-index="5">
+      <span class="brk">[&nbsp;</span>
+      <span class="seg" id="hero-text"></span>
+      <span class="trail-cursor" id="hero-cursor">_</span>
+      <span class="brk">&nbsp;]</span>
+    </div>
+
+    <!-- Scene 2/3 — the accumulating trail: identical copies surround the centre.
+         Each row's data-ty is its resting offset from the y=540 anchor; the JS
+         applies LIFT=-70 to every resting + entrance-start y, so the lowest row
+         (ty 270 → 200 lifted → centre 740 → bottom edge 772) and its converge
+         start stay well inside the y≤896 caption keep-out. -->
+    <div class="trail-stack" id="trail-stack">
+      <!-- depth layer 1 (near) — sharp, tight to centre -->
+      <div class="trail-row copy clip" data-depth="1" data-tx="0" data-ty="-108" data-start="1.4" data-duration="2.781" data-track-index="6"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="1" data-tx="0" data-ty="108"  data-start="1.4" data-duration="2.781" data-track-index="7"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <!-- depth layer 2 (mid) -->
+      <div class="trail-row copy clip" data-depth="2" data-tx="0" data-ty="-54"  data-start="1.4" data-duration="2.781" data-track-index="8"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="2" data-tx="0" data-ty="54"   data-start="1.4" data-duration="2.781" data-track-index="9"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="2" data-tx="0" data-ty="-162" data-start="1.4" data-duration="2.781" data-track-index="10"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="2" data-tx="0" data-ty="162"  data-start="1.4" data-duration="2.781" data-track-index="11"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <!-- depth layer 3 (far) — these go to soft blur in Scene 3 -->
+      <div class="trail-row copy clip" data-depth="3" data-tx="0" data-ty="-216" data-start="1.4" data-duration="2.781" data-track-index="12"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="3" data-tx="0" data-ty="216"  data-start="1.4" data-duration="2.781" data-track-index="13"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="3" data-tx="0" data-ty="-270" data-start="1.4" data-duration="2.781" data-track-index="14"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+      <div class="trail-row copy clip" data-depth="3" data-tx="0" data-ty="270"  data-start="1.4" data-duration="2.781" data-track-index="15"><span class="brk">[&nbsp;</span><span class="rowtext"></span><span class="brk">&nbsp;]</span></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function(){
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var DUR = 4.181;
+
+      var ROW = "WALLET";   // segment glyphs assembled below
+      // The full leaked-field row text (the visual motif, NOT the narration line).
+      var FULL = "WALLET · AMOUNT · ENDPOINT · TIME";
+
+      // ── mono corner chrome quietly establishes with the system ──
+      tl.fromTo("#root .trail-meta",
+        { opacity: 0 },
+        { opacity: 0.5, duration: 0.45, ease: "power2.out" },
+        0.1);
+
+      // ════════════════════════════════════════════════════════════
+      // SCENE 1 (0.0–~1.4s): the single originating call types in dead-centre.
+      // discrete-text-sequence — entire string states swapped at thresholds;
+      // a few grouped keystroke bursts, a brief think-pause, then the field lands.
+      // ════════════════════════════════════════════════════════════
+      var SEQUENCE = [
+        { t: 0.00, text: "" },
+        { t: 0.18, text: "WAL" },
+        { t: 0.30, text: "WALLET" },
+        { t: 0.46, text: "WALLET · " },
+        { t: 0.60, text: "WALLET · AMOUNT" },
+        { t: 0.78, text: "WALLET · AMOUNT · " },
+        { t: 0.96, text: "WALLET · AMOUNT · ENDPOINT" },
+        { t: 1.12, text: "WALLET · AMOUNT · ENDPOINT · " },
+        { t: 1.26, text: FULL }
+      ];
+      function textAt(time){
+        for (var i = SEQUENCE.length - 1; i >= 0; i--){
+          if (time >= SEQUENCE[i].t) return SEQUENCE[i].text;
+        }
+        return "";
+      }
+      var heroText = document.getElementById("hero-text");
+      var heroCursor = document.getElementById("hero-cursor");
+
+      // hero row fades/rises in immediately (visible well before t=0.5)
+      tl.fromTo("#hero-row",
+        { opacity: 0, yPercent: 18, filter: "blur(8px)" },
+        { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" },
+        0.0);
+
+      // discrete typing driver — runs through the Scene-1 window
+      var typeDriver = { t: 0 };
+      tl.to(typeDriver, {
+        t: 1.4, duration: 1.4, ease: "none",
+        onUpdate: function(){ heroText.textContent = textAt(typeDriver.t); }
+      }, 0.0);
+
+      // deterministic cursor blink via sin (no CSS animation), fades once field lands
+      var blink = { p: 0 };
+      tl.to(blink, {
+        p: Math.PI * 2 * 3, duration: 1.4, ease: "none",
+        onUpdate: function(){ heroCursor.style.opacity = Math.sin(blink.p) > 0 ? "1" : "0"; }
+      }, 0.0);
+      tl.to("#hero-cursor", { opacity: 0, duration: 0.18, ease: "power1.out" }, 1.3);
+
+      // faint baseline rule + tag draw beneath the originating row
+      tl.fromTo("#root .trail-baseline",
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 0.22, duration: 0.5, ease: "power3.out" },
+        0.62);
+      tl.fromTo("#root .trail-tag",
+        { opacity: 0, x: -10 },
+        { opacity: 0.34, x: 0, duration: 0.4, ease: "power2.out" },
+        0.82);
+
+      // ════════════════════════════════════════════════════════════
+      // SCENE 2 (~1.4–~3.2s): the row duplicates — identical copies cascade
+      // inward from top & bottom toward the centre (center-outward-expansion,
+      // INVERTED to a surround: items begin spread out at their resting tx/ty
+      // pushed further out, then converge in). Density rises, 3+ depth layers.
+      // Each copy carries the SAME field text — one agent's identical calls.
+      // ════════════════════════════════════════════════════════════
+      var copies = gsap.utils.toArray("#root .trail-row.copy");
+      // stamp identical field text into every copy
+      copies.forEach(function(el){ el.querySelector(".rowtext").textContent = FULL; });
+
+      // recede the hero a touch as the trail piles on top of it (no exit, stays visible)
+      tl.to("#hero-row", { opacity: 0.5, scale: 0.95, duration: 0.7, ease: "power2.inOut" }, 1.5);
+
+      // converge-in entries, depth-ordered & staggered. Surround feel: each row
+      // starts FURTHER out along its ty axis (× OVERSHOOT) and settles to ty.
+      // LIFT shifts the whole resting crowd up so the lowest row + entrance start
+      // stay inside the y≤896 caption keep-out (anchor y=540; lowest ty=270).
+      var LIFT = -70;            // px — applied to every row's resting + start y
+      var OVERSHOOT = 1.28;      // tame: keeps the furthest entrance start in-bounds
+      var STACK_AT = 1.45;
+      copies.forEach(function(el, i){
+        var depth = Number(el.dataset.depth) || 1;
+        var ty = Number(el.dataset.ty) + LIFT;       // resting position (lifted)
+        var startY = Number(el.dataset.ty) * OVERSHOOT + LIFT; // spread-out start
+        // near rows arrive first (recognition), far rows fill in after (density)
+        var at = STACK_AT + (depth - 1) * 0.30 + (i % 2) * 0.09;
+        var op = depth === 1 ? 1 : (depth === 2 ? 0.85 : 0.62);
+        var sc = depth === 1 ? 1 : (depth === 2 ? 0.96 : 0.92);
+        tl.fromTo(el,
+          { x: 0, y: startY, scale: sc, opacity: 0, filter: "blur(6px)" },
+          { x: 0, y: ty, scale: sc, opacity: op, filter: "blur(0px)",
+            duration: 0.62, ease: "power3.out" },
+          at);
+      });
+
+      // ════════════════════════════════════════════════════════════
+      // SCENE 3 (~3.2–4.181s): the stack crowds the top region and HOLDS.
+      // depth-of-field-blur — the OUTER (far) rows fall to a soft blur + dim,
+      // pressing the eye to the crowded centre. Still; subtle jitter only.
+      // ════════════════════════════════════════════════════════════
+      var FOCUS_AT = 3.18;
+      copies.forEach(function(el){
+        var depth = Number(el.dataset.depth) || 1;
+        if (depth === 1) return;                 // near rows stay sharp (the crowded core)
+        var targetBlur = depth === 2 ? 3 : 7;    // px — far blurs more
+        var dim = depth === 2 ? 0.62 : 0.4;
+        tl.to(el,
+          { "--dof": targetBlur + "px", opacity: dim, duration: 0.6, ease: "power2.inOut" },
+          FOCUS_AT);
+      });
+
+      // sine-wave-loop (LOW end): subtle collective jitter on the whole stack so
+      // the held crowd reads alive-but-resting, not frozen. Amplitude small (many
+      // elements), fades to rest in the tail. sin(0)=0 → no jump from settled state.
+      var stack = document.getElementById("trail-stack");
+      var jitterStart = FOCUS_AT + 0.05;
+      var jitterDur = DUR - jitterStart;
+      var phase = { p: 0 };
+      var CYCLES = 0.5;
+      var FADE_FRAC = 0.35;
+      tl.to(phase, {
+        p: Math.PI * 2 * CYCLES, duration: jitterDur, ease: "none",
+        onUpdate: function(){
+          var t = phase.p / (Math.PI * 2 * CYCLES);            // 0→1
+          var env = t < 1 - FADE_FRAC ? 1 : (1 - t) / FADE_FRAC;
+          var y = Math.sin(phase.p) * 1.8 * env;               // ±1.8px, low end
+          stack.style.transform = "translateY(" + y + "px)";
+        }
+      }, jitterStart);
+
+      window.__timelines["02-trail"] = tl;
+    })();
+  </script>
+</template>

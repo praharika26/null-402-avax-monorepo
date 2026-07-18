@@ -1,0 +1,60 @@
+null-402 — private pay-per-call on Stellar
+
+TAGLINE
+x402, but the payment is a zero-knowledge proof.
+Pay per call. Reveal nothing.
+
+WHAT IT IS
+null-402 is an SDK + gateway + MCP server for paying x402 APIs privately. Standard x402
+broadcasts who paid, how much, and which endpoint. null-402 replaces the payment with a
+Groth16 zero-knowledge proof of an unspent note in a shielded pool. Only a nullifier and a
+valid:true boolean ever touch the chain. Built for AI agents: an agent escrows XLM once,
+then pays per call privately.
+
+THE PROBLEM
+Standard x402 / on-chain payments leak everything:
+  - WHO paid (sender wallet)
+  - HOW MUCH (exact amount)
+  - WHICH API / endpoint
+  - HOW OFTEN (access frequency)
+For an autonomous agent buying data per call, that's a public trail of every move.
+
+HOW IT WORKS (the loop)
+  deposit  -> agent escrows an XLM note into the Pool contract        (on-chain, public)
+  prove    -> agent generates a Groth16 proof locally: "I own an unspent note >= price,
+              bound to THIS gateway + request"                        (secrets stay local)
+  verify   -> gateway simulates the Soroban verifier on-chain -> valid:true  -> HTTP 200
+  settle   -> operator pays the provider from the Pool, burns the nullifier  (on-chain)
+
+The HTTP shape: request -> 402 Payment Required -> ZK proof in the X-PAYMENT header -> 200 OK.
+
+FEATURES / PROOF POINTS
+  - Real on-chain Groth16 / BN254 verification on Stellar (Soroban) — the pairing runs on-chain.
+  - Privacy Pool: all deposits share ONE Poseidon Merkle tree; every settlement references the
+    same root, so a spend's nullifier can't be linked to a deposit. Anonymity set = number of
+    deposits. (Verified: two notes proving against one shared root, on-chain.)
+  - MCP server: plugs into Claude or any agent. Tools: create_wallet, deposit, pay.
+  - Groq autonomous demo: an LLM agent creates a wallet, deposits 1 XLM, and pays an x402
+    endpoint — gateway verifies AND settles on-chain — then answers. Real value moves
+    agent -> pool -> provider, privately.
+  - Real data, no mocks: the demo gateway serves real live prices (Coinbase / CoinGecko).
+
+WHAT THE CHAIN REVEALS
+  Public x402:   sender account, exact amount, endpoint, timestamp.
+  null-402:      a nullifier + a valid boolean. Nothing else.
+
+DEPLOYED ON STELLAR TESTNET
+  Verifier (Groth16 / BN254):  CDCYYFSJ...WO32JQJLV
+  Pool (escrow + nullifiers):  CCVYSIWU...YS32C24XL
+  Token (native XLM SAC):      CDLZFC3S...QVU2HHGCYSC
+
+ZK STACK
+  Circom + Groth16 over BN254. Poseidon Merkle tree (depth 20, 11,491 constraints).
+  snarkjs proving in browser + Node. Chosen for the cheapest per-call on-chain verification.
+
+CALL TO ACTION
+  Open-source. Build private pay-per-call endpoints anyone can use.
+  github.com/shinothelegend  ·  null-402
+
+AUDIENCE
+  AI-agent builders, x402 / crypto-payments developers, privacy-minded API providers.

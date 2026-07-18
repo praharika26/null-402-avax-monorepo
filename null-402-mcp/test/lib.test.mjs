@@ -358,6 +358,26 @@ await test("pay: non-200 settlement response leaves the note unspent", async () 
   assert.equal(w.notes[0].spent, false);
 });
 
+await test("pay: HTTP 200 but X-Settle-Error present leaves the note unspent (no silent loss)", async () => {
+  const { cfg, handlers } = await depositedHandlers({
+    fetch: async (url, init) => {
+      if (!init) {
+        return new Response(
+          JSON.stringify({ accepts: [{ payTo: "0xPROVIDER", maxAmountRequired: DENOM.toString() }] }),
+          { status: 402 },
+        );
+      }
+      // access granted (200) but settlement failed on-chain → must NOT burn note
+      return new Response("hello", { status: 200, headers: { "X-Settle-Error": "nullifier already spent on-chain" } });
+    },
+  });
+  const out = await handlers.pay({ url: "http://example.invalid/v1/price/BTC" });
+  assert.match(out, /Paid privately — HTTP 200/);
+  assert.match(out, /settlement skipped: nullifier already spent on-chain/);
+  const w = JSON.parse(readFileSync(cfg.walletPath, "utf8"));
+  assert.equal(w.notes[0].spent, false);
+});
+
 await test("pay: unreachable URL (fetch rejects) surfaces as a thrown error, not a crash", async () => {
   const { handlers } = await depositedHandlers({
     fetch: async () => { throw new TypeError("fetch failed"); },
